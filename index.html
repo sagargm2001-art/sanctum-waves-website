@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sanctum Waves, Ravet</title>
+<meta name="description" content="Choose a flat on the 3D building, walk through every room and see the view from the balcony. Private preview, not an official page of Arun Developers.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sanctum Waves, Ravet: 3D preview">
+<meta property="og:description" content="Choose a flat, walk through every room and see the view from the balcony. Private preview, not an official page of Arun Developers.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1d242f">
+<link rel="icon" href="app/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="app/img/icon-180.png">
+<link rel="stylesheet" href="app/fonts.css">
+<link rel="stylesheet" href="app/app.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #1d242f; }
+  #boot { position: fixed; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: #f3f3f3; font: 20px/1.5 Jost, "Segoe UI", sans-serif; padding: 24px; }
+  #boot h1 { font: 500 34px/1.2 Cinzel, Georgia, serif; color: #d6b26a; margin: 0 0 12px; }
+  #boot p { max-width: 34em; margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<div id="boot"><h1>Sanctum Waves</h1><p id="bootmsg">Opening the presentation</p></div>
+<div id="app" hidden></div>
+<div id="print" aria-hidden="true"></div>
+<script>
+  window.SW_WEB = true;      // online page: see source/app/dom.js
+  // If anything is missing, say so in plain words instead of showing a dead page.
+  var SW_BAD = [];
+  function swFail() {
+    var m = document.getElementById('bootmsg'); if (!m || window.SW_READY) return;
+    m.innerHTML = '<b>The presentation could not start.</b><br>' + (SW_BAD.length ? 'A part of it did not load. Please check the internet connection and open the page again.' : (window.SW_ERR || 'Please open it in an up-to-date browser.'));
+  }
+  window.onerror = function (msg) { if (!window.SW_READY && !window.SW_ERR) { window.SW_ERR = 'Please open it in an up-to-date Chrome or Edge.<br><small>' + String(msg).replace(/</g, '&lt;') + '</small>'; } };
+  function swMissing(s) { SW_BAD.push(s.getAttribute('src')); }
+</script>
+<script src="app/data/project-data.js" onerror="swMissing(this)"></script>
+<script>
+  // the file was found but could not be read: almost always a missing comma or quote mark after an edit
+  if (!window.SW_PROJECT && !SW_BAD.length) window.SW_ERR = 'There is a typing mistake in <b>app/data/project-data.js</b>.<br><br>Undo the last change in that file and open this page again. The usual cause is a missing comma or quote mark.';
+</script>
+<script src="app/data/plans.js" onerror="swMissing(this)"></script>
+<script src="app/data/views.js" onerror="swMissing(this)"></script>
+<script src="app/data/walk.js" onerror="swMissing(this)"></script>
+<script src="app/app.js" onerror="swMissing(this)"></script>
+<script>if (!window.SW_READY) swFail();</script>
+<noscript><p style="position:fixed;left:0;right:0;bottom:20px;text-align:center;color:#fff">JavaScript is switched off in this browser. Please switch it on to use the presentation.</p></noscript>
+</body>
+</html>
